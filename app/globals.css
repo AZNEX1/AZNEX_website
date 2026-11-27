@@ -156,9 +156,9 @@
 /* Line-and-node icons draw themselves when their card is hovered or focused */
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .icon-draw > * { stroke-dasharray: 1; stroke-dashoffset: 0; }
-:is(.group:hover, .group:focus-visible) .icon-draw > * { animation: draw 750ms cubic-bezier(0.6, 0, 0.2, 1) both; }
-:is(.group:hover, .group:focus-visible) .icon-draw > :nth-child(2) { animation-delay: 90ms; }
-:is(.group:hover, .group:focus-visible) .icon-draw > :nth-child(n + 3) { animation-delay: 180ms; }
+:is(.group:hover, .group:focus-visible, .group:target) .icon-draw > * { animation: draw 750ms cubic-bezier(0.6, 0, 0.2, 1) both; }
+:is(.group:hover, .group:focus-visible, .group:target) .icon-draw > :nth-child(2) { animation-delay: 90ms; }
+:is(.group:hover, .group:focus-visible, .group:target) .icon-draw > :nth-child(n + 3) { animation-delay: 180ms; }
 
 /* How we work: pinned and scrubbed only where there is room and motion is welcome */
 @media (prefers-reduced-motion: no-preference) and (min-width: 768px) and (min-height: 600px) {

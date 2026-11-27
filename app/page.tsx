@@ -155,14 +155,15 @@ export default function Home() {
           <ul className="mt-14 grid gap-px overflow-hidden rounded-[20px] border border-white/12 bg-white/12 sm:grid-cols-2 lg:grid-cols-3">
             {PRINCIPLES.slice(0, 6).map((p) => (
               <li key={p.id} className="bg-navy-deep">
-                <Link
+                {/* a plain link: a full load sets :target, which highlights the tile on arrival */}
+                <a
                   href={`/technology-security#${p.id}`}
                   className="group flex h-full flex-col p-7 outline-offset-[-3px] transition-colors duration-200 hover:bg-navy focus-visible:bg-navy"
                 >
                   <Icon name={p.icon} className="size-9 text-orange" />
                   <h3 className="mt-8 text-lg font-semibold">{"homeTitle" in p ? p.homeTitle : p.title}</h3>
                   <p className="mt-2 leading-relaxed text-white/80">{p.text}</p>
-                </Link>
+                </a>
               </li>
             ))}
           </ul>
