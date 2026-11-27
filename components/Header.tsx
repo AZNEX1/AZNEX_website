@@ -26,7 +26,7 @@ export default function Header() {
       <div
         data-glass-light
         className={`glass light-fx relative mx-auto flex h-14 max-w-[1200px] items-center justify-between rounded-full pl-2 pr-2 md:h-16 md:pl-3 ${
-          scrolled ? "bg-[rgb(0_33_77/0.86)]" : ""
+          scrolled ? "[--glass-a:0.92]" : ""
         }`}
       >
         {/* Full-colour logo on a white chip until Hari signs off the reversed version */}

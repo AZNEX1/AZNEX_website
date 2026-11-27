@@ -17,3 +17,20 @@ export const site = {
 
 // Privacy Policy and Terms of Use: false shows the draft banner and keeps the pages out of search.
 export const LEGAL_FINAL = false;
+
+// Principles: Home shows the first six (PRD Home section 6), Technology & Security shows all seven (PRD page 4).
+export const PRINCIPLES = [
+  { id: "human-oversight", icon: "oversight", title: "Human oversight", text: "Clear rules decide when a conversation passes to a person." },
+  { id: "access-control", icon: "lock", title: "Access control", text: "Role-based permissions and strong authentication." },
+  { id: "encryption", icon: "shield", title: "Encryption", text: "Data is designed to be encrypted in transit and at rest." },
+  { id: "audit-trails", icon: "audit", title: "Audit trails", text: "Key actions are logged for review." },
+  {
+    id: "data-residency",
+    icon: "pin",
+    title: "Data residency",
+    homeTitle: "Data-residency awareness",
+    text: "Sensitive deployments planned around UAE-hosted infrastructure, subject to each client’s requirements and regulations.",
+  },
+  { id: "privacy-by-design", icon: "eye", title: "Privacy by design", text: "Only the information a task needs; fictional data for development, testing and demonstrations." },
+  { id: "responsible-ai", icon: "check", title: "Responsible AI", text: "AI behaviour is tested before release, monitored in use, and each product’s limits are stated clearly." },
+] as const;
