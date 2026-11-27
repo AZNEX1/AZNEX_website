@@ -84,7 +84,9 @@ function typeInto(el: HTMLElement | null, text: string, ms: number) {
 
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
-export default function VoiceStage({ autoplay = true }: { autoplay?: boolean }) {
+// mode "loop": the 12 s loop with play/pause and a scrubber (Home hero).
+// mode "scroll": inside a .pin-track, the page scroll drives the same scene (Solutions, How a booking works).
+export default function VoiceStage({ mode = "loop" }: { mode?: "loop" | "scroll" }) {
   const uid = useId().replace(/:/g, "");
   const root = useRef<HTMLElement>(null);
   const timer = useRef<Timer | null>(null);
@@ -97,6 +99,7 @@ export default function VoiceStage({ autoplay = true }: { autoplay?: boolean }) 
   const digits = useRef<HTMLSpanElement>(null);
   const bars = useRef<HTMLSpanElement>(null);
   const stepRef = useRef(LAST);
+  const scrollToStep = useRef<((i: number) => boolean) | null>(null);
   const [step, setStep] = useState(LAST); // server render and reduced motion: the final frame
   const [live, setLive] = useState(false); // the loop exists (motion allowed)
   const [playing, setPlaying] = useState(false);
@@ -124,7 +127,7 @@ export default function VoiceStage({ autoplay = true }: { autoplay?: boolean }) 
 
   // Start after the headline has painted, only when motion is allowed; pause off-screen.
   useEffect(() => {
-    if (!autoplay || reducedMotion()) return;
+    if (mode !== "loop" || reducedMotion()) return;
     let io: IntersectionObserver | undefined;
     const start = () => {
       const tm = createTimer({ duration: LOOP_MS, loop: true, autoplay: false, onUpdate: (self) => paint(self.iterationCurrentTime) });
@@ -132,7 +135,8 @@ export default function VoiceStage({ autoplay = true }: { autoplay?: boolean }) 
       stepRef.current = -1;
       paint(0);
       setLive(true);
-      io = new IntersectionObserver(([entry]) => {
+      io = new IntersectionObserver((entries) => {
+        const entry = entries[entries.length - 1];
         if (entry.isIntersecting && wanted.current && tm.paused) {
           tm.resume();
           setPlaying(true);
@@ -150,7 +154,50 @@ export default function VoiceStage({ autoplay = true }: { autoplay?: boolean }) 
       timer.current?.revert();
       timer.current = null;
     };
-  }, [autoplay, paint]);
+  }, [mode, paint]);
+
+  // Scroll mode: the position inside the pinned track picks the moment in the call.
+  useEffect(() => {
+    if (mode !== "scroll" || reducedMotion()) return;
+    const track = root.current!.closest<HTMLElement>(".pin-track");
+    const stage = track?.firstElementChild as HTMLElement | null;
+    if (!track || !stage) return;
+    const pinned = () => getComputedStyle(stage).position === "sticky";
+    const span = () => track.offsetHeight - innerHeight;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      if (!pinned()) return;
+      const p = Math.min(1, Math.max(0, -track.getBoundingClientRect().top / span()));
+      paint(p * (LOOP_MS - 401)); // stop before the loop-restart fade
+    };
+    const onScroll = () => (raf ||= requestAnimationFrame(update));
+    scrollToStep.current = (i) => {
+      if (!pinned()) return false;
+      const top = track.getBoundingClientRect().top + scrollY;
+      scrollTo({ top: top + ((i * STEP_MS + STEP_MS * 0.6) / LOOP_MS) * span(), behavior: "smooth" });
+      return true;
+    };
+    if (pinned()) {
+      stepRef.current = -1;
+      setLive(true);
+      update();
+    }
+    // listen only while on screen; the last entry is the current state
+    const io = new IntersectionObserver((entries) => {
+      if (entries[entries.length - 1].isIntersecting) {
+        addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      } else removeEventListener("scroll", onScroll);
+    });
+    io.observe(track);
+    return () => {
+      io.disconnect();
+      removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+      scrollToStep.current = null;
+    };
+  }, [mode, paint]);
 
   // Entering a step: small, fast effects on that step only.
   useEffect(() => {
@@ -195,6 +242,7 @@ export default function VoiceStage({ autoplay = true }: { autoplay?: boolean }) 
   }
 
   function jump(i: number) {
+    if (scrollToStep.current?.(i)) return;
     if (!timer.current) {
       stepRef.current = i;
       setStep(i);
@@ -228,7 +276,7 @@ export default function VoiceStage({ autoplay = true }: { autoplay?: boolean }) 
       setForkAt(null);
       if (resume && wanted.current) tm?.resume();
     };
-    if (!tm || reducedMotion()) {
+    if (reducedMotion()) {
       window.setTimeout(done, 2400);
       return;
     }
@@ -469,7 +517,7 @@ export default function VoiceStage({ autoplay = true }: { autoplay?: boolean }) 
         </div>
 
         {/* controls: play/pause and a scrubber (a native range: draggable, keyboard and touch) */}
-        <div className={`mt-3 flex items-center gap-3 border-t border-white/10 pt-3 ${live ? "" : "invisible"}`}>
+        <div className={`mt-3 flex items-center gap-3 border-t border-white/10 pt-3 ${live ? "" : "invisible"} ${mode === "scroll" ? "hidden" : ""}`}>
           <button
             type="button"
             onClick={togglePlay}

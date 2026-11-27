@@ -98,7 +98,7 @@ export default function HeroStrands() {
       draw(0);
       cv.style.opacity = "1";
       if (staticSvg) staticSvg.style.opacity = "0";
-      io = new IntersectionObserver(([e]) => (e.isIntersecting ? timer?.resume() : timer?.pause()));
+      io = new IntersectionObserver((entries) => (entries[entries.length - 1].isIntersecting ? timer?.resume() : timer?.pause()));
       io.observe(section);
     };
     const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 600));

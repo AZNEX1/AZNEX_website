@@ -163,5 +163,6 @@
 /* How we work: pinned and scrubbed only where there is room and motion is welcome */
 @media (prefers-reduced-motion: no-preference) and (min-width: 768px) and (min-height: 600px) {
   .pin-track { height: 230vh; }
+  .pin-track.pin-long { height: 360vh; }
   .pin-stage { position: sticky; top: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
 }

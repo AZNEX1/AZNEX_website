@@ -32,8 +32,13 @@ export default function HowWeWork() {
       setActive(Math.min(STEPS.length - 1, Math.floor(p * STEPS.length)));
     };
     const onScroll = () => (raf ||= requestAnimationFrame(update));
-    // listen only while the section is on screen
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? addEventListener("scroll", onScroll, { passive: true }) : removeEventListener("scroll", onScroll)));
+    // listen only while on screen; the last entry is the current state
+    const io = new IntersectionObserver((entries) => {
+      if (entries[entries.length - 1].isIntersecting) {
+        addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      } else removeEventListener("scroll", onScroll);
+    });
     io.observe(el);
     update();
     return () => {

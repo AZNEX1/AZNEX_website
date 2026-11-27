@@ -3,7 +3,7 @@
 export function Badge({ children = "In development", dark = false }: { children?: string; dark?: boolean }) {
   // #B84700 on white: orange #F96303 is too light for small text there (AA)
   return (
-    <span className={`badge shrink-0 text-[11px] ${dark ? "border-orange/50 text-orange" : "border-orange/60 text-[#B84700]"}`}>
+    <span className={`badge w-fit shrink-0 text-[11px] ${dark ? "border-orange/50 text-orange" : "border-orange/60 text-[#B84700]"}`}>
       <span className="size-[0.5em] rounded-full bg-orange" />
       {children}
     </span>
