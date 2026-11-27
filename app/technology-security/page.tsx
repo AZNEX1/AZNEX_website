@@ -1,14 +1,9 @@
 // Technology & Security: PRD page 4. Principles only; no certifications or claims of conformity.
-import type { Metadata } from "next";
+import { meta } from "@/lib/meta";
 import { Icon, Label } from "@/components/ui";
 import { PRINCIPLES } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: "Technology & Security Principles | AZNEX",
-  description:
-    "The principles AZNEX products are being designed around: human oversight, access control, encryption, audit trails, data residency, privacy by design and responsible AI.",
-  alternates: { canonical: "/technology-security" },
-};
+export const metadata = meta("Technology & Security Principles | AZNEX", "The principles AZNEX products are being designed around: human oversight, access control, encryption, audit trails, data residency, privacy by design and responsible AI.", "/technology-security");
 
 const wrap = "mx-auto max-w-[1280px] px-6 md:px-12";
 

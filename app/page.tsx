@@ -7,6 +7,13 @@ import HowWeWork from "@/components/HowWeWork";
 import { Badge, Icon, Label } from "@/components/ui";
 import { SAFETY_LINE } from "@/components/VoiceStage";
 import { PRINCIPLES } from "@/content/site";
+import { meta } from "@/lib/meta";
+
+export const metadata = meta(
+  "AZNEX | Enterprise AI Agents & Workflow Automation | UAE",
+  "AZNEX builds AI agents and intelligent automation for repetitive operational work, with security and human oversight designed in.",
+  "/",
+);
 
 const BUILD = [
   { icon: "agent", title: "AI agents", text: "Agents that hold conversations by phone and message, and hand over to a person when needed." },

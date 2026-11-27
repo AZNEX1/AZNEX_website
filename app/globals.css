@@ -186,3 +186,14 @@ select.field-input { cursor: pointer; }
 /* Success check mark draws itself */
 .check-draw > * { stroke-dasharray: 1; animation: draw 700ms cubic-bezier(0.6, 0, 0.2, 1) both; }
 .check-draw > :nth-child(2) { animation-delay: 350ms; }
+
+/* Legal text: comfortable long-form reading */
+.legal { line-height: 1.75; color: var(--color-navy); }
+.legal h2 { margin-top: 2.5rem; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; }
+.legal p, .legal ul { margin-top: 0.9rem; }
+.legal ul { list-style: disc; padding-left: 1.25rem; }
+.legal li + li { margin-top: 0.4rem; }
+.legal a { text-decoration: underline; text-underline-offset: 4px; }
+
+/* 404: the line runs flat, pulses once, then rests */
+.flatline path { stroke-dasharray: 1; animation: draw 1.8s cubic-bezier(0.45, 0, 0.2, 1) 200ms both; filter: drop-shadow(0 0 6px rgb(249 99 3 / 0.6)); }

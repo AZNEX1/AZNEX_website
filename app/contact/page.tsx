@@ -1,13 +1,9 @@
 // Contact: PRD page 5. Two columns: the form on the left, the contact panel on the right.
-import type { Metadata } from "next";
+import { meta } from "@/lib/meta";
 import ContactForm from "@/components/ContactForm";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: "Contact AZNEX | Register Your Interest",
-  description: "Register your interest in AZNEX Healthcare AI or send AZNEX a general enquiry.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata = meta("Contact AZNEX | Register Your Interest", "Register your interest in AZNEX Healthcare AI or send AZNEX a general enquiry.", "/contact");
 
 export default function Contact() {
   return (

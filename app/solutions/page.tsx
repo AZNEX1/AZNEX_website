@@ -1,16 +1,11 @@
 // AI Solutions and Healthcare AI: PRD page 3, sections in order.
-import type { Metadata } from "next";
+import { meta } from "@/lib/meta";
 import Link from "next/link";
 import ChatMock from "@/components/ChatMock";
 import { Badge, Icon, Label } from "@/components/ui";
 import VoiceStage, { HANDOVER_LINE, SAFETY_LINE } from "@/components/VoiceStage";
 
-export const metadata: Metadata = {
-  title: "AI Solutions & AI Reception Automation for Clinics | AZNEX",
-  description:
-    "AI agents, conversational messaging and workflow automation from AZNEX, and AZNEX Healthcare AI: AI reception automation for medical clinics, in development.",
-  alternates: { canonical: "/solutions" },
-};
+export const metadata = meta("AI Solutions & AI Reception Automation for Clinics | AZNEX", "AI agents, conversational messaging and workflow automation from AZNEX, and AZNEX Healthcare AI: AI reception automation for medical clinics, in development.", "/solutions");
 
 const CAPABILITIES = [
   { icon: "voice", title: "Voice AI agents", text: "Multilingual phone conversations that answer questions, schedule appointments and hand over to a person." },

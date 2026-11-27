@@ -1,14 +1,10 @@
 // About AZNEX: PRD page 2. No leadership section until the founders ask for one. Unconfirmed rows stay hidden.
-import type { Metadata } from "next";
+import { meta } from "@/lib/meta";
 import Link from "next/link";
 import { Label } from "@/components/ui";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: "About AZNEX | Enterprise AI Company, Ajman, UAE",
-  description: "AZNEX is a UAE-based enterprise AI company, building AI for the hidden workload of calls, appointments, reminders and data, with clear handover to people.",
-  alternates: { canonical: "/about" },
-};
+export const metadata = meta("About AZNEX | Enterprise AI Company, Ajman, UAE", "AZNEX is a UAE-based enterprise AI company, building AI for the hidden workload of calls, appointments, reminders and data, with clear handover to people.", "/about");
 
 const STORY = [
   {
