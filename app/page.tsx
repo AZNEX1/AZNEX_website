@@ -1,12 +1,11 @@
 // Home: PRD page 1, sections in order.
 import Link from "next/link";
-import ChatMock from "@/components/ChatMock";
 import ContactForm from "@/components/ContactForm";
 import HomeHero from "@/components/HomeHero";
-import HowWeWork from "@/components/HowWeWork";
+import BookingFlow from "@/components/BookingFlow";
+import FlowSnake from "@/components/FlowSnake";
 import { Badge, Icon, Label } from "@/components/ui";
-import { SAFETY_LINE } from "@/components/VoiceStage";
-import { PRINCIPLES } from "@/content/site";
+import { PRINCIPLES, SAFETY_LINE } from "@/content/site";
 import { meta } from "@/lib/meta";
 
 export const metadata = meta(
@@ -30,7 +29,15 @@ const AREAS = [
 
 const PRODUCT_POINTS = ["Phone and WhatsApp", "English, Arabic, Hindi and Malayalam", "Appointments, reminders and enquiries", "Human handover by design"];
 
-const card = "group flex flex-col rounded-[20px] border p-6 transition-colors duration-200 md:p-7";
+const HOW = [
+  { key: "understand", label: "Understand", icon: "understand", title: "Understand", text: "We learn how the work is done today and where time goes." },
+  { key: "design", label: "Design", icon: "design", title: "Design", text: "We decide what the AI handles, where people step in, and how data is protected." },
+  { key: "build", label: "Build", icon: "build", title: "Build", text: "We build and test with fictional data first." },
+  { key: "integrate", label: "Integrate", icon: "integrate", title: "Integrate", text: "We connect to the systems you already use, scoped for your organisation." },
+  { key: "improve", label: "Improve", icon: "improve", title: "Improve", text: "We review how it performs and refine it with your team." },
+];
+
+const card = "tile group flex flex-col rounded-[20px] p-6 transition-colors duration-200 hover:border-[#2f4e80] md:p-7";
 
 export default function Home() {
   return (
@@ -38,7 +45,7 @@ export default function Home() {
       <HomeHero />
 
       {/* 2. What we build */}
-      <section className="bg-white" aria-labelledby="build-heading">
+      <section className="bg-ink" aria-labelledby="build-heading">
         <div className="mx-auto max-w-[1280px] px-6 py-24 md:px-12 md:py-32">
           <Label n="01">What we build</Label>
           <h2 id="build-heading" data-reveal="mask" className="heading mt-4 max-w-[20ch] text-[clamp(2rem,4.2vw,3.5rem)]">
@@ -47,10 +54,10 @@ export default function Home() {
           <ul className="mt-14 grid gap-4 md:grid-cols-3">
             {BUILD.map((b) => (
               <li key={b.title}>
-                <Link href="/solutions" className={`${card} h-full border-line bg-white hover:border-navy focus-visible:border-navy`}>
-                  <Icon name={b.icon} className="size-9 text-navy" />
+                <Link href="/solutions" className={`${card} h-full`}>
+                  <Icon name={b.icon} className="size-9 text-orange" />
                   <h3 className="mt-10 text-xl font-semibold">{b.title}</h3>
-                  <p className="mt-2 leading-relaxed text-slate">{b.text}</p>
+                  <p className="mt-2 leading-relaxed text-fog">{b.text}</p>
                 </Link>
               </li>
             ))}
@@ -59,7 +66,7 @@ export default function Home() {
       </section>
 
       {/* 3. AI solution areas */}
-      <section className="border-t border-line bg-mist" aria-labelledby="areas-heading">
+      <section className="border-t border-edge bg-deep" aria-labelledby="areas-heading">
         <div className="mx-auto max-w-[1280px] px-6 py-24 md:px-12 md:py-32">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
@@ -68,31 +75,31 @@ export default function Home() {
                 Where AZNEX is building.
               </h2>
             </div>
-            <Link href="/solutions" className="text-link w-fit text-navy decoration-navy/30 hover:decoration-navy">
+            <Link href="/solutions" className="text-link w-fit text-white">
               View AI solutions <span aria-hidden="true">→</span>
             </Link>
           </div>
           <ul className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {AREAS.map((a) => (
               <li key={a.title} data-feature>
-                <Link href="/solutions" className={`${card} h-full border-line bg-white hover:border-navy focus-visible:border-navy`}>
+                <Link href="/solutions" className={`${card} h-full`}>
                   <span className="flex items-start justify-between gap-4">
-                    <Icon name={a.icon} className="size-9 text-navy" />
+                    <Icon name={a.icon} className="size-9 text-orange" />
                     <Badge />
                   </span>
                   <h3 className="mt-10 text-xl font-semibold">{a.title}</h3>
-                  <p className="mt-2 leading-relaxed text-slate">{a.text}</p>
+                  <p className="mt-2 leading-relaxed text-fog">{a.text}</p>
                 </Link>
               </li>
             ))}
             <li data-feature>
-              <Link href="/solutions#healthcare-ai" className={`${card} h-full border-navy/20 bg-navy text-white hover:border-white focus-visible:border-white`}>
+              <Link href="/solutions#healthcare-ai" className={`${card} h-full !border-orange/50`}>
                 <span className="flex items-start justify-between gap-4">
                   <Icon name="industry" className="size-9 text-orange" />
-                  <Badge dark>Healthcare first</Badge>
+                  <Badge>Healthcare first</Badge>
                 </span>
                 <h3 className="mt-10 text-xl font-semibold">Industry-specific AI products</h3>
-                <p className="mt-2 leading-relaxed text-white/85">Our first is AZNEX Healthcare AI.</p>
+                <p className="mt-2 leading-relaxed text-fog">Our first is AZNEX Healthcare AI.</p>
               </Link>
             </li>
           </ul>
@@ -100,56 +107,66 @@ export default function Home() {
       </section>
 
       {/* 4. First product (navy) */}
-      <section className="relative isolate overflow-hidden bg-navy text-white" aria-labelledby="product-heading">
+      <section className="relative isolate overflow-hidden bg-ink" aria-labelledby="product-heading">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_80%_40%,rgba(249,99,3,0.18),transparent_70%),radial-gradient(90%_80%_at_0%_100%,#0A2F66,transparent_70%)]" aria-hidden="true" />
-        <div className="mx-auto grid max-w-[1280px] items-center gap-16 px-6 py-24 md:px-12 md:py-32 lg:grid-cols-[1.1fr_1fr]">
+        <div className="mx-auto grid max-w-[1280px] gap-16 px-6 py-24 md:px-12 md:py-32">
           <div data-feature>
             <div className="flex flex-wrap items-center gap-3">
-              <Label n="03" dark>
+              <Label n="03">
                 First product
               </Label>
-              <Badge dark />
+              <Badge />
             </div>
             <h2 id="product-heading" data-reveal="mask" className="heading mt-5 text-[clamp(2rem,3.4vw,3rem)]">
               AZNEX Healthcare AI: AI Reception Automation for Medical Clinics
             </h2>
-            <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-white/85">
+            <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-fog">
               A multilingual AI receptionist being developed for medical clinics, designed to answer calls and WhatsApp messages, manage
               appointments and enquiries, and hand over to staff when a person is needed.
             </p>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {PRODUCT_POINTS.map((p) => (
-                <li key={p} className="flex items-center gap-3 border-t border-white/15 pt-3 text-white/90">
+                <li key={p} className="flex items-center gap-3 border-t border-edge pt-3 text-white">
                   <span className="size-1.5 shrink-0 rounded-full bg-orange" aria-hidden="true" />
                   {p}
                 </li>
               ))}
             </ul>
-            <p className="mt-8 max-w-[60ch] border-l-2 border-orange pl-4 text-sm leading-relaxed text-white/80">{SAFETY_LINE}</p>
+            <p className="mt-8 max-w-[60ch] border-l-2 border-orange pl-4 text-sm leading-relaxed text-fog">{SAFETY_LINE}</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
               <Link href="/solutions#healthcare-ai" className="btn-primary">
                 Discover Healthcare AI
               </Link>
-              <Link href="/contact?type=interest" className="btn-ghost-dark">
+              <Link href="/contact?type=interest" className="btn-ghost">
                 Register Your Interest
               </Link>
             </div>
           </div>
-          <div className="flex justify-center lg:justify-end">
-            <ChatMock />
+          <BookingFlow />
+        </div>
+      </section>
+
+      {/* 5. How we work: a snake of squares, pinned and scrubbed by scroll */}
+      <section className="pin-track border-t border-edge bg-deep" aria-labelledby="how-heading">
+        <div className="pin-stage">
+          <div className="mx-auto w-full max-w-[1280px] px-6 py-24 md:px-12">
+            <Label n="04">How we work</Label>
+            <h2 id="how-heading" data-reveal="mask" className="heading mt-4 max-w-[16ch] text-[clamp(2rem,4.2vw,3.5rem)]">
+              Five steps, from your work to working AI.
+            </h2>
+            <div className="mt-12">
+              <FlowSnake steps={HOW} cols={[1, 3, 3]} mode="scroll" square={false} showText label="How we work, step by step" />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 5. How we work */}
-      <HowWeWork />
-
       {/* 6. Technology and security */}
-      <section className="bg-navy-deep text-white" aria-labelledby="security-heading">
+      <section className="bg-ink" aria-labelledby="security-heading">
         <div className="mx-auto max-w-[1280px] px-6 py-24 md:px-12 md:py-32">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <Label n="05" dark>
+              <Label n="05">
                 Technology and security
               </Label>
               <h2 id="security-heading" data-reveal="mask" className="heading mt-4 max-w-[16ch] text-[clamp(2rem,4.2vw,3.5rem)]">
@@ -160,9 +177,9 @@ export default function Home() {
               Technology &amp; Security <span aria-hidden="true">→</span>
             </Link>
           </div>
-          <ul className="mt-14 grid gap-px overflow-hidden rounded-[20px] border border-white/12 bg-white/12 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-14 grid gap-px overflow-hidden rounded-[20px] border border-edge bg-edge sm:grid-cols-2 lg:grid-cols-3">
             {PRINCIPLES.slice(0, 6).map((p) => (
-              <li key={p.id} className="bg-navy-deep">
+              <li key={p.id} className="bg-tile">
                 {/* a plain link: a full load sets :target, which highlights the tile on arrival */}
                 <a
                   href={`/technology-security#${p.id}`}
@@ -170,7 +187,7 @@ export default function Home() {
                 >
                   <Icon name={p.icon} className="size-9 text-orange" />
                   <h3 className="mt-8 text-lg font-semibold">{"homeTitle" in p ? p.homeTitle : p.title}</h3>
-                  <p className="mt-2 leading-relaxed text-white/80">{p.text}</p>
+                  <p className="mt-2 leading-relaxed text-fog">{p.text}</p>
                 </a>
               </li>
             ))}
@@ -179,13 +196,13 @@ export default function Home() {
       </section>
 
       {/* 7. Vision */}
-      <section className="bg-white" aria-labelledby="vision-heading">
+      <section className="relative overflow-hidden border-t border-edge bg-deep" aria-labelledby="vision-heading">
         <div className="mx-auto max-w-[1280px] px-6 py-24 md:px-12 md:py-36">
           <Label n="06">Vision</Label>
           <h2 id="vision-heading" data-reveal="mask" className="heading mt-4 max-w-[18ch] text-[clamp(2.2rem,5.4vw,4.5rem)]">
             Starting focused. Building for many industries.
           </h2>
-          <p className="mt-8 max-w-[60ch] text-lg leading-relaxed text-slate">
+          <p className="mt-8 max-w-[60ch] text-lg leading-relaxed text-fog">
             Healthcare is where we begin. The same building blocks apply to operational work in many sectors, such as real estate, retail,
             logistics, finance, education and hospitality.
           </p>
@@ -193,7 +210,7 @@ export default function Home() {
       </section>
 
       {/* 8. Contact: the short form, saved as a general enquiry */}
-      <section className="border-t border-line bg-mist" aria-labelledby="contact-heading">
+      <section className="border-t border-edge bg-ink" aria-labelledby="contact-heading">
         <div className="mx-auto grid max-w-[1280px] gap-12 px-6 py-24 md:px-12 md:py-32 lg:grid-cols-[1fr_1.3fr]">
           <div>
             <Label n="07">Contact</Label>
@@ -201,7 +218,7 @@ export default function Home() {
               Let’s talk about your operations.
             </h2>
           </div>
-          <div className="rounded-[24px] border border-line bg-white p-6 md:p-10">
+          <div className="tile rounded-[24px] p-6 md:p-10">
             <ContactForm variant="home" />
           </div>
         </div>

@@ -1,23 +1,22 @@
 // Small shared pieces: the status badge, the mockup caption, section labels and the line-and-node icons.
 
-export function Badge({ children = "In development", dark = false }: { children?: string; dark?: boolean }) {
-  // #B84700 on white: orange #F96303 is too light for small text there (AA)
+export function Badge({ children = "In development" }: { children?: string; dark?: boolean }) {
   return (
-    <span className={`badge w-fit shrink-0 text-[11px] ${dark ? "border-orange/50 text-orange" : "border-orange/60 text-[#B84700]"}`}>
+    <span className="badge">
       <span className="size-[0.5em] rounded-full bg-orange" />
       {children}
     </span>
   );
 }
 
-export function Caption({ dark = false }: { dark?: boolean }) {
-  return <p className={`label text-[11px] ${dark ? "text-white/75" : "text-slate"}`}>Illustrative example. Fictional data.</p>;
+export function Caption({}: { dark?: boolean }) {
+  return <p className="label text-[11px] text-mute">Illustrative example. Fictional data.</p>;
 }
 
-export function Label({ n, children, dark = false }: { n: string; children: string; dark?: boolean }) {
+export function Label({ n, children }: { n: string; children: string; dark?: boolean }) {
   return (
-    <p className={`label text-xs ${dark ? "text-white/70" : "text-slate"}`}>
-      <span className={dark ? "text-orange" : "text-[#B84700]"}>{n}</span> / {children}
+    <p className="label text-xs text-mute">
+      <span className="text-orange">{n}</span> / {children}
     </p>
   );
 }

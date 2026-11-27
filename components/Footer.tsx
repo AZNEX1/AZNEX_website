@@ -12,17 +12,17 @@ const LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="bg-navy-ink text-white">
+    <footer className="border-t border-edge bg-ink text-white">
       <div className="mx-auto grid max-w-[1280px] gap-12 px-6 py-16 md:grid-cols-[1.4fr_1fr_1fr] md:px-12">
         <div>
           <Link href="/" className="inline-flex h-12 items-center rounded-full bg-white px-4" aria-label="AZNEX home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/aznex-logo.svg" alt="AZNEX" width={126} height={34} className="h-[34px] w-auto" loading="lazy" />
           </Link>
-          <p className="mt-5 max-w-[34ch] text-white/80">{site.descriptor}</p>
+          <p className="mt-5 max-w-[34ch] text-fog">{site.descriptor}</p>
         </div>
         <nav aria-label="Footer">
-          <p className="label text-xs text-white/60">Pages</p>
+          <p className="label text-xs text-mute">Pages</p>
           <ul className="mt-4 space-y-2">
             {LINKS.map((l) => (
               <li key={l.href}>
@@ -34,7 +34,7 @@ export default function Footer() {
           </ul>
         </nav>
         <div>
-          <p className="label text-xs text-white/60">Contact</p>
+          <p className="label text-xs text-mute">Contact</p>
           <ul className="mt-4 space-y-2 text-white/85">
             <li>
               <a href={`mailto:${site.email}`} className="hover:text-white">
@@ -57,7 +57,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-[1280px] flex-col gap-3 px-6 py-6 text-sm text-white/70 md:flex-row md:items-center md:justify-between md:px-12">
+        <div className="mx-auto flex max-w-[1280px] flex-col gap-3 px-6 py-6 text-sm text-mute md:flex-row md:items-center md:justify-between md:px-12">
           <p>
             © {site.year} {site.legalName}. Registered in {site.location}.{site.licenceNumber ? ` Licence No. ${site.licenceNumber}` : ""}
           </p>

@@ -35,11 +35,11 @@ export default function About() {
   return (
     <main>
       {/* 1. Hero */}
-      <section className="bg-white pb-20 pt-36 md:pb-28 md:pt-48">
+      <section className="bg-ink pb-20 pt-36 md:pb-28 md:pt-48">
         <div className={wrap}>
-          <p className="label text-xs text-slate">About AZNEX</p>
+          <p className="label text-xs text-fog">About AZNEX</p>
           <h1 className="display mt-5 max-w-[15ch] text-[clamp(2.4rem,5.6vw,5rem)]">Practical AI for the way organisations really work.</h1>
-          <p className="mt-7 max-w-[58ch] text-lg leading-relaxed text-slate">
+          <p className="mt-7 max-w-[58ch] text-lg leading-relaxed text-fog">
             AZNEX is a UAE-based enterprise AI company. We build AI agents and intelligent automation for repetitive operational work, with
             security and human oversight designed in.
           </p>
@@ -47,10 +47,10 @@ export default function About() {
       </section>
 
       {/* 2–4. Why we exist, where we begin, where we are going */}
-      <section className="border-t border-line bg-white">
+      <section className="border-t border-edge bg-ink">
         <div className={`${wrap} grid gap-px py-6 md:grid-cols-3`}>
           {STORY.map((s) => (
-            <div key={s.n} className="border-b border-line py-10 last:border-b-0 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0">
+            <div key={s.n} className="border-b border-edge py-10 last:border-b-0 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0">
               <Label n={s.n}>{s.label}</Label>
               <p className="mt-5 text-lg leading-relaxed">{s.text}</p>
             </div>
@@ -59,10 +59,10 @@ export default function About() {
       </section>
 
       {/* 5. Vision and 6. Mission */}
-      <section className="bg-navy text-white">
+      <section className="border-t border-edge bg-deep text-white">
         <div className={`${wrap} grid gap-16 py-24 md:grid-cols-2 md:py-32`}>
           <div>
-            <Label n="04" dark>
+            <Label n="04">
               Vision
             </Label>
             <h2 data-reveal="mask" className="heading mt-5 text-[clamp(1.8rem,3.2vw,2.75rem)]">
@@ -70,7 +70,7 @@ export default function About() {
             </h2>
           </div>
           <div>
-            <Label n="05" dark>
+            <Label n="05">
               Mission
             </Label>
             <p className="mt-5 text-xl leading-relaxed text-white/90">
@@ -82,7 +82,7 @@ export default function About() {
       </section>
 
       {/* 7. Values */}
-      <section className="bg-white" aria-labelledby="values-heading">
+      <section className="bg-ink" aria-labelledby="values-heading">
         <div className={`${wrap} py-24 md:py-32`}>
           <Label n="06">Values</Label>
           <h2 id="values-heading" data-reveal="mask" className="heading mt-4 text-[clamp(2rem,4.2vw,3.5rem)]">
@@ -90,7 +90,7 @@ export default function About() {
           </h2>
           <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {VALUES.map((v, i) => (
-              <li key={v} className="flex min-h-40 flex-col justify-between rounded-[20px] border border-line p-6 transition-colors duration-200 hover:border-navy">
+              <li key={v} className="flex min-h-40 flex-col justify-between rounded-[20px] border border-edge p-6 transition-colors duration-200 hover:border-[#2f4e80]">
                 <span className="label text-xs text-orange">0{i + 1}</span>
                 <span className="text-xl font-semibold leading-snug">{v}</span>
               </li>
@@ -100,7 +100,7 @@ export default function About() {
       </section>
 
       {/* 8. Company information */}
-      <section className="border-t border-line bg-mist" aria-labelledby="company-heading">
+      <section className="border-t border-edge bg-deep" aria-labelledby="company-heading">
         <div className={`${wrap} grid gap-10 py-24 md:grid-cols-[1fr_1.4fr] md:py-28`}>
           <div>
             <Label n="07">Company</Label>
@@ -108,10 +108,10 @@ export default function About() {
               Company information
             </h2>
           </div>
-          <dl className="divide-y divide-line border-y border-line">
+          <dl className="divide-y divide-line border-y border-edge">
             {company.map(([k, v]) => (
               <div key={k} className="grid gap-1 py-4 sm:grid-cols-[200px_1fr]">
-                <dt className="text-slate">{k}</dt>
+                <dt className="text-fog">{k}</dt>
                 <dd className="font-medium">{v}</dd>
               </div>
             ))}
@@ -120,7 +120,7 @@ export default function About() {
       </section>
 
       {/* 10. Closing call to action */}
-      <section className="bg-white">
+      <section className="bg-ink">
         <div className={`${wrap} flex flex-col gap-8 py-24 md:flex-row md:items-end md:justify-between md:py-28`}>
           <h2 data-reveal="mask" className="heading text-[clamp(2rem,4.2vw,3.5rem)]">
             Interested in working with us?

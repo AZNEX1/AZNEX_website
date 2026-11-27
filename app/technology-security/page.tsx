@@ -11,7 +11,7 @@ export default function TechnologySecurity() {
   return (
     <main>
       {/* 1. Hero and 2. principle tiles, on navy */}
-      <section className="relative isolate overflow-hidden bg-navy-deep text-white">
+      <section className="relative isolate overflow-hidden bg-deep text-white">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(80%_60%_at_50%_0%,#0A2F66,#00214D_50%,#001838)]" aria-hidden="true" />
         <div className={`${wrap} pb-16 pt-36 md:pb-20 md:pt-44`}>
           <p className="label text-xs text-white/75">Technology &amp; Security</p>
@@ -23,12 +23,12 @@ export default function TechnologySecurity() {
         </div>
         <div className={`${wrap} pb-24 md:pb-32`}>
           <h2 className="sr-only">Principles</h2>
-          <ul className="grid gap-px overflow-hidden rounded-[20px] border border-white/12 bg-white/12 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-px overflow-hidden rounded-[20px] border border-edge bg-edge sm:grid-cols-2 lg:grid-cols-3">
             {PRINCIPLES.map((p, i) => (
               <li
                 key={p.id}
                 id={p.id}
-                className={`group scroll-mt-28 bg-navy-deep p-7 transition-colors duration-200 target:bg-navy target:shadow-[inset_0_0_0_1px_#fff] hover:bg-navy md:p-8 ${
+                className={`group scroll-mt-28 bg-tile p-7 transition-colors duration-200 target:bg-navy target:shadow-[inset_0_0_0_1px_#fff] hover:bg-navy md:p-8 ${
                   i === PRINCIPLES.length - 1 ? "lg:col-span-3 lg:grid lg:grid-cols-[auto_1fr] lg:items-start lg:gap-8" : ""
                 }`}
               >
@@ -44,14 +44,14 @@ export default function TechnologySecurity() {
       </section>
 
       {/* 3. Integration and 4. Regulation */}
-      <section className="bg-white">
+      <section className="bg-ink">
         <div className={`${wrap} grid gap-16 py-24 md:grid-cols-2 md:py-32`}>
           <div>
             <Label n="01">Integration</Label>
             <h2 data-reveal="mask" className="heading mt-4 max-w-[16ch] text-[clamp(2rem,3.6vw,3rem)]">
               Works with the systems you already use.
             </h2>
-            <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-slate">
+            <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-fog">
               Products connect to CRM, scheduling and communication platforms. Integrations are scoped for each organisation, and
               compatibility is never assumed.
             </p>
@@ -61,7 +61,7 @@ export default function TechnologySecurity() {
             <h2 data-reveal="mask" className="heading mt-4 max-w-[16ch] text-[clamp(2rem,3.6vw,3rem)]">
               Compliance is a shared, evolving responsibility.
             </h2>
-            <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-slate">
+            <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-fog">
               Requirements differ by sector, emirate and country. For regulated settings, applicable requirements are assessed before any
               real data is processed.
             </p>

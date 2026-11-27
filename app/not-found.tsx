@@ -5,7 +5,7 @@ export const metadata = { title: "Page not found | AZNEX", robots: { index: fals
 
 export default function NotFound() {
   return (
-    <main className="relative isolate flex min-h-[80vh] items-center overflow-hidden bg-navy text-white">
+    <main className="relative isolate flex min-h-[80vh] items-center overflow-hidden bg-ink text-white">
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(80%_70%_at_50%_0%,#0A2F66,#00214D_55%,#001838)]" aria-hidden="true" />
       <div className="mx-auto w-full max-w-[1280px] px-6 pb-20 pt-36 md:px-12">
         <svg viewBox="0 0 1000 120" className="flatline h-20 w-full max-w-[760px] overflow-visible md:h-28" fill="none" aria-hidden="true">
