@@ -1,6 +1,7 @@
 // Home: PRD page 1, sections in order.
 import Link from "next/link";
 import ChatMock from "@/components/ChatMock";
+import ContactForm from "@/components/ContactForm";
 import HomeHero from "@/components/HomeHero";
 import HowWeWork from "@/components/HowWeWork";
 import { Badge, Icon, Label } from "@/components/ui";
@@ -184,18 +185,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 8. Contact */}
+      {/* 8. Contact: the short form, saved as a general enquiry */}
       <section className="border-t border-line bg-mist" aria-labelledby="contact-heading">
-        <div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-6 py-24 md:flex-row md:items-end md:justify-between md:px-12 md:py-32">
+        <div className="mx-auto grid max-w-[1280px] gap-12 px-6 py-24 md:px-12 md:py-32 lg:grid-cols-[1fr_1.3fr]">
           <div>
             <Label n="07">Contact</Label>
-            <h2 id="contact-heading" data-reveal="mask" className="heading mt-4 max-w-[16ch] text-[clamp(2rem,4.2vw,3.5rem)]">
+            <h2 id="contact-heading" data-reveal="mask" className="heading mt-4 max-w-[14ch] text-[clamp(2rem,4.2vw,3.5rem)]">
               Let’s talk about your operations.
             </h2>
           </div>
-          <Link href="/contact?type=enquiry" className="btn-primary w-fit">
-            Discuss Your Requirements
-          </Link>
+          <div className="rounded-[24px] border border-line bg-white p-6 md:p-10">
+            <ContactForm variant="home" />
+          </div>
         </div>
       </section>
     </main>

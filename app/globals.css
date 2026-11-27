@@ -51,7 +51,7 @@
 @utility glass {
   background-color: rgb(0 33 77 / var(--glass-a, 0.68));
   border: 1px solid rgb(255 255 255 / 0.14);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 30px 80px -30px rgb(0 8 24 / 0.6);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 24px 50px -32px rgb(0 8 24 / 0.45);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   backdrop-filter: blur(16px) saturate(140%);
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -166,3 +166,23 @@
   .pin-track.pin-long { height: 360vh; }
   .pin-stage { position: sticky; top: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
 }
+
+/* Form fields: a hairline that a navy underline draws across on focus (the focus indicator) */
+.field { position: relative; }
+.field::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--color-navy);
+  transform: scaleX(0); transform-origin: left; transition: transform 300ms cubic-bezier(0.2, 0.7, 0, 1);
+}
+.field:focus-within::after { transform: scaleX(1); }
+.field:has([aria-invalid="true"])::after { background: #b42318; transform: scaleX(1); }
+.field-input {
+  width: 100%; min-height: 3rem; border: 0; border-bottom: 1px solid #7b8496; /* 3.76:1 on white */ background: transparent;
+  padding: 0.6rem 0; color: var(--color-navy); font: inherit; border-radius: 0;
+}
+textarea.field-input { resize: vertical; line-height: 1.6; }
+select.field-input { cursor: pointer; }
+.field-input:focus-visible { outline: none; } /* the drawn underline above shows focus */
+
+/* Success check mark draws itself */
+.check-draw > * { stroke-dasharray: 1; animation: draw 700ms cubic-bezier(0.6, 0, 0.2, 1) both; }
+.check-draw > :nth-child(2) { animation-delay: 350ms; }
