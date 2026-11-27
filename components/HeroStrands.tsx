@@ -4,7 +4,7 @@
 // The server-rendered SVG strands stay as the first paint and as the reduced-motion / low-power picture.
 import { createTimer } from "animejs";
 import { useEffect, useRef } from "react";
-import { finePointer, lowPower, reducedMotion } from "@/lib/motion";
+import { afterLoadIdle, finePointer, lowPower, reducedMotion } from "@/lib/motion";
 
 const BAND = 360; // canvas height; the rim's peak sits LIFT px from its top
 const LIFT = 180;
@@ -101,12 +101,10 @@ export default function HeroStrands() {
       io = new IntersectionObserver((entries) => (entries[entries.length - 1].isIntersecting ? timer?.resume() : timer?.pause()));
       io.observe(section);
     };
-    const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 600));
-    const cic = window.cancelIdleCallback ?? window.clearTimeout;
-    const handle = ric(start, { timeout: 1500 });
+    const cancel = afterLoadIdle(start);
 
     return () => {
-      cic(handle);
+      cancel();
       timer?.revert();
       io?.disconnect();
       ro.disconnect();

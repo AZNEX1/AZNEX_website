@@ -133,11 +133,9 @@ export default function ContactForm({ variant = "page" }: { variant?: "page" | "
         </div>
       ) : null}
 
+      <div id={page ? "contact-panel" : undefined} role={page ? "tabpanel" : undefined} aria-labelledby={page ? `tab-${tab}` : undefined}>
       <form
         ref={formRef}
-        id={page ? "contact-panel" : undefined}
-        role={page ? "tabpanel" : undefined}
-        aria-labelledby={page ? `tab-${tab}` : undefined}
         noValidate
         onSubmit={submit}
         className="grid gap-x-6 gap-y-6 sm:grid-cols-2"
@@ -234,6 +232,7 @@ export default function ContactForm({ variant = "page" }: { variant?: "page" | "
           </p>
         </div>
       </form>
+      </div>
     </div>
   );
 }

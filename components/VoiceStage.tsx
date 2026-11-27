@@ -5,7 +5,7 @@
 // and is the text equivalent; the SVG is decorative. Every step, chip and the handover are real buttons.
 import { animate, createTimer, stagger, svg, type Timer } from "animejs";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { reducedMotion } from "@/lib/motion";
+import { afterLoadIdle, reducedMotion } from "@/lib/motion";
 
 const W = 1200;
 const H = 520;
@@ -45,7 +45,7 @@ const DIGITS = "0 5 0 1 2 3 4 5 6 7";
 // A sine strand from x0 to x1 around y, its amplitude easing in and out so it reads as a voice.
 function strand(x0: number, x1: number, y: number, amp: number, waves: number, phase: number) {
   const pts: string[] = [];
-  for (let x = x0; x <= x1; x += 4) {
+  for (let x = x0; x <= x1; x += 5) {
     const t = (x - x0) / (x1 - x0);
     const env = Math.sin(Math.PI * Math.min(1, t * 1.15)) ** 0.8;
     pts.push(`${x.toFixed(1)} ${(y + Math.sin(t * Math.PI * 2 * waves + phase) * amp * env).toFixed(1)}`);
@@ -145,11 +145,9 @@ export default function VoiceStage({ mode = "loop" }: { mode?: "loop" | "scroll"
       });
       io.observe(root.current!);
     };
-    const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 600));
-    const cic = window.cancelIdleCallback ?? window.clearTimeout;
-    const handle = ric(start, { timeout: 1500 });
+    const cancel = afterLoadIdle(start);
     return () => {
-      cic(handle);
+      cancel();
       io?.disconnect();
       timer.current?.revert();
       timer.current = null;
@@ -398,12 +396,12 @@ export default function VoiceStage({ mode = "loop" }: { mode?: "loop" | "scroll"
                                 type="button"
                                 onClick={() => chooseLang(l)}
                                 aria-pressed={lang === l}
-                                aria-label={`Replay the caller’s line in ${CALLER_LINES[l].name}`}
                                 className={`label rounded-full border px-[0.55em] py-[0.2em] text-[0.75em] transition-colors ${
                                   lang === l ? "border-orange bg-orange/20 text-white" : "border-white/20 text-white/75 hover:border-white/50 hover:text-white"
                                 }`}
                               >
                                 {CALLER_LINES[l].code}
+                                <span className="sr-only">: replay the caller’s line in {CALLER_LINES[l].name}</span>
                               </button>
                             ))}
                           </div>

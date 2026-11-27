@@ -6,10 +6,10 @@ import VoiceStage from "./VoiceStage";
 // A voice strand that follows the horizon's rim (circle r=500 in a 1000 box), just above it.
 function rimStrand(amp: number, waves: number, phase: number, lift: number) {
   const pts: string[] = [];
-  for (let a = -0.7; a <= 0.7; a += 0.003) {
+  for (let a = -0.7; a <= 0.7; a += 0.005) {
     const env = Math.min(1, (0.7 - Math.abs(a)) / 0.12) * (0.8 + 0.2 * Math.sin(a * 9 + phase));
     const r = 500 + lift + amp * env * Math.sin(a * waves + phase);
-    pts.push(`${(500 + r * Math.sin(a)).toFixed(2)} ${(500 - r * Math.cos(a)).toFixed(2)}`);
+    pts.push(`${(500 + r * Math.sin(a)).toFixed(1)} ${(500 - r * Math.cos(a)).toFixed(1)}`);
   }
   return "M" + pts.join(" L");
 }

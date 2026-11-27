@@ -11,3 +11,21 @@ export const lowPower = () => {
   const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
   return !!nav.connection?.saveData || (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 2;
 };
+
+// Run cb once the page has loaded and the main thread is idle, so ambient loops never compete with hydration.
+export function afterLoadIdle(cb: () => void) {
+  let handle = 0;
+  let cancelled = false;
+  const idle = () => {
+    if (cancelled) return;
+    handle = window.requestIdleCallback ? window.requestIdleCallback(cb, { timeout: 3000 }) : window.setTimeout(cb, 1200);
+  };
+  if (document.readyState === "complete") idle();
+  else window.addEventListener("load", idle, { once: true });
+  return () => {
+    cancelled = true;
+    window.removeEventListener("load", idle);
+    if (window.cancelIdleCallback) window.cancelIdleCallback(handle);
+    else window.clearTimeout(handle);
+  };
+}

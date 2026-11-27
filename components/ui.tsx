@@ -17,7 +17,7 @@ export function Caption({ dark = false }: { dark?: boolean }) {
 export function Label({ n, children, dark = false }: { n: string; children: string; dark?: boolean }) {
   return (
     <p className={`label text-xs ${dark ? "text-white/70" : "text-slate"}`}>
-      <span className="text-orange">{n}</span> / {children}
+      <span className={dark ? "text-orange" : "text-[#B84700]"}>{n}</span> / {children}
     </p>
   );
 }
