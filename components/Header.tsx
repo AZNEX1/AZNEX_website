@@ -1,6 +1,7 @@
 "use client";
 // PRD 6.1: logo (to Home), menu, Register Interest. Mobile: logo, compact Contact button, menu icon.
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 export const NAV = [
@@ -13,6 +14,9 @@ export const NAV = [
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  // current section stays highlighted on its sub-pages too
+  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -35,11 +39,19 @@ export default function Header() {
           <img src="/brand/aznex-logo.svg" alt="AZNEX" width={111} height={30} className="h-[26px] w-auto md:h-[30px]" />
         </Link>
         <nav className="hidden items-center gap-8 text-sm text-white/90 lg:flex" aria-label="Main">
-          {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="hover:text-white">
-              {item.label}
-            </Link>
-          ))}
+          {NAV.map((item) => {
+            const current = isCurrent(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={current ? "page" : undefined}
+                className={`transition-colors ${current ? "text-orange" : "hover:text-white"}`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
         <div className="flex items-center gap-2">
           <Link href="/contact?type=interest" className="btn-primary hidden min-h-10 px-5 text-sm lg:inline-flex md:min-h-11">
@@ -64,11 +76,20 @@ export default function Header() {
       </div>
       {open ? (
         <nav id="mobile-menu" className="glass mx-auto mt-2 max-w-[1200px] rounded-3xl p-3 lg:hidden" aria-label="Mobile">
-          {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="block rounded-2xl px-4 py-3 text-white hover:bg-white/10" onClick={() => setOpen(false)}>
-              {item.label}
-            </Link>
-          ))}
+          {NAV.map((item) => {
+            const current = isCurrent(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={current ? "page" : undefined}
+                className={`block rounded-2xl px-4 py-3 hover:bg-white/10 ${current ? "text-orange" : "text-white"}`}
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
           <Link href="/contact?type=interest" className="btn-primary mt-2 w-full" onClick={() => setOpen(false)}>
             Register Interest
           </Link>
