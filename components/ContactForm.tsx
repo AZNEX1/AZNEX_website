@@ -86,14 +86,14 @@ export default function ContactForm({ variant = "page" }: { variant?: "page" | "
   if (status === "sent") {
     return (
       <div className="flex flex-col items-start gap-5 py-6" role="status">
-        <svg viewBox="0 0 52 52" className="check-draw size-14 text-orange" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+        <svg viewBox="0 0 52 52" className="check-draw size-14 text-navy" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
           <circle cx="26" cy="26" r="24" pathLength={1} className="stroke-orange" />
           <path d="M15 27l7 7 15-16" pathLength={1} />
         </svg>
         <h3 ref={doneRef} tabIndex={-1} className="text-2xl font-semibold outline-none">
           Thank you.
         </h3>
-        <p className="max-w-[52ch] text-lg leading-relaxed text-fog">
+        <p className="max-w-[52ch] text-lg leading-relaxed text-slate">
           We have received your message{site.replyTime ? ` and will reply within ${site.replyTime}` : ""}.
           {copySent ? " A copy has been sent to your email." : ""}
         </p>
@@ -105,10 +105,10 @@ export default function ContactForm({ variant = "page" }: { variant?: "page" | "
   return (
     <div>
       {page ? (
-        <div role="tablist" aria-label="Form type" className="relative mb-8 grid grid-cols-2 rounded-full border border-edge bg-ink p-1">
+        <div role="tablist" aria-label="Form type" className="relative mb-8 grid grid-cols-2 rounded-full border border-line bg-mist p-1">
           <span
             aria-hidden="true"
-            className="absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-white transition-transform duration-300 ease-[cubic-bezier(0.2,0.7,0,1)]"
+            className="absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-navy transition-transform duration-300 ease-[cubic-bezier(0.2,0.7,0,1)]"
             style={{ transform: tab === "enquiry" ? "translateX(100%)" : undefined }}
           />
           {TABS.map((t, i) => (
@@ -125,7 +125,7 @@ export default function ContactForm({ variant = "page" }: { variant?: "page" | "
               tabIndex={tab === t.id ? 0 : -1}
               onClick={() => setTab(t.id)}
               onKeyDown={(e) => onTabKey(e, i)}
-              className={`relative z-10 min-h-11 rounded-full px-3 text-sm font-medium transition-colors duration-300 sm:text-base ${tab === t.id ? "text-navy" : "text-white"}`}
+              className={`relative z-10 min-h-11 rounded-full px-3 text-sm font-medium transition-colors duration-300 sm:text-base ${tab === t.id ? "text-white" : "text-navy"}`}
             >
               {t.label}
             </button>
@@ -202,7 +202,7 @@ export default function ContactForm({ variant = "page" }: { variant?: "page" | "
             <a href="/privacy" className="underline underline-offset-4">
               Privacy Policy
             </a>
-            . <span className="text-fog">(Required)</span>
+            . <span className="text-slate">(Required)</span>
           </Check>
           <Check id="marketing" checked={v.marketing} onChange={(x) => set("marketing", x)}>
             Send me occasional updates about AZNEX.
@@ -223,11 +223,11 @@ export default function ContactForm({ variant = "page" }: { variant?: "page" | "
         ) : null}
 
         <div className="flex flex-col gap-4 sm:col-span-2">
-          <p className="text-sm text-fog">Please do not include patient or medical information in this form.</p>
+          <p className="text-sm text-slate">Please do not include patient or medical information in this form.</p>
           <button type="submit" className="btn-primary w-fit min-w-40" disabled={status === "sending"}>
             {status === "sending" ? "Sending…" : "Send"}
           </button>
-          <p role="alert" className="text-[#ff8a7a] empty:hidden">
+          <p role="alert" className="text-[#B42318] empty:hidden">
             {status === "error" ? `Something went wrong and your message was not sent. Please try again, or email us at ${site.email}.` : ""}
           </p>
         </div>
@@ -251,16 +251,16 @@ function Field({ id, label, required, error, hint, tall, children }: { id: strin
     <div className="flex flex-col">
       <label htmlFor={id} className={`text-sm font-medium ${tall ? "min-h-[2.6em] sm:min-h-0" : ""}`}>
         {label}
-        {required ? null : <span className="font-normal text-fog"> (optional)</span>}
+        {required ? null : <span className="font-normal text-slate"> (optional)</span>}
       </label>
       <div className="field mt-1">{children}</div>
       {hint ? (
-        <p id={`${id}-hint`} className="mt-1.5 text-xs text-fog">
+        <p id={`${id}-hint`} className="mt-1.5 text-xs text-slate">
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={`${id}-error`} className="mt-1.5 text-sm text-[#ff8a7a]">
+        <p id={`${id}-error`} className="mt-1.5 text-sm text-[#B42318]">
           {error}
         </p>
       ) : null}
@@ -295,7 +295,7 @@ function Check({ id, checked, onChange, error, children }: { id: string; checked
         <span>{children}</span>
       </label>
       {error ? (
-        <p id={`${id}-error`} className="mt-1.5 pl-8 text-sm text-[#ff8a7a]">
+        <p id={`${id}-error`} className="mt-1.5 pl-8 text-sm text-[#B42318]">
           {error}
         </p>
       ) : null}

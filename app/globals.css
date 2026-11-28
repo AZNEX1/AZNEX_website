@@ -5,66 +5,159 @@
   --color-navy: #00214d;
   --color-navy-2: #0a2f66;
   --color-orange: #f96303;
-  /* The dark direction (Saad, 27 Nov): every surface is a deeper shade of the PRD navy, never black */
-  --color-ink: #00091a; /* page */
-  --color-deep: #000f26; /* alternate sections */
-  --color-tile: #04173a; /* cards and squares */
-  --color-edge: #17305a; /* hairlines on dark */
-  --color-fog: #b7c2d6; /* body text on dark: 11:1 on ink */
-  --color-mute: #8593ad; /* small print on dark: 6.3:1 on ink */
+  --color-mist: #e9eef5;
+  --color-line: #d3dbe7;
+  --color-slate: #5b6475;
+  /* Darker shades of the PRD navy for the deep sections (not black) */
+  --color-navy-deep: #001838;
+  --color-navy-ink: #000f26;
 
-  --font-display: var(--font-clash), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 @layer base {
-  html { -webkit-text-size-adjust: 100%; background: var(--color-ink); }
-  body { @apply bg-ink text-white font-sans antialiased; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white text-navy font-sans antialiased; }
   :focus-visible { outline: 2px solid var(--color-orange); outline-offset: 3px; }
-  ::selection { background: var(--color-orange); color: var(--color-navy); }
 }
 
-@utility display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; line-height: 0.98; }
-@utility heading { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.015em; line-height: 1.04; }
-@utility label { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; }
+/* Archivo at expanded width for display type, echoing the logo's wide letters */
+/* Display text is Archivo at 118% width. Arial cannot stretch, so its fallback is scaled to the same width
+   (measured with the letter-spacing: 124.4%), and the headline does not move when the web font arrives. */
+@font-face {
+  font-family: "Archivo Display Fallback";
+  src: local("Arial");
+  size-adjust: 124.4%;
+  ascent-override: 70.6%;
+  descent-override: 16.9%;
+  line-gap-override: 0%;
+}
+@utility display {
+  font-family: "Archivo", "Archivo Display Fallback", sans-serif; /* next/font registers the family as "Archivo" */
+  font-stretch: 118%; font-weight: 600; letter-spacing: -0.035em; line-height: 0.95;
+}
+@utility label { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; }
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-full px-6 font-medium;
   min-height: 3rem;
-  transition: transform 200ms ease-out, background-color 200ms, border-color 200ms, color 200ms, box-shadow 200ms;
+  transition: transform 200ms ease-out, background-color 200ms, border-color 200ms, color 200ms;
   &:active { transform: scale(0.97); }
 }
-@utility btn-primary {
-  @apply btn bg-orange text-navy;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.15) inset, 0 10px 30px -10px rgb(249 99 3 / 0.7);
-  &:hover { background: #ff7a24; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.2) inset, 0 12px 40px -8px rgb(249 99 3 / 0.85); }
-}
-@utility btn-ghost { @apply btn border border-white/20 bg-white/[0.03] text-white hover:border-white/50 hover:bg-white/[0.06]; }
+@utility btn-primary { @apply btn bg-orange text-navy hover:bg-[#ff7a24]; }
+@utility btn-ghost-dark { @apply btn border border-white/25 text-white hover:border-white/60; }
+@utility btn-ghost { @apply btn border border-line text-navy hover:border-navy; }
 @utility badge {
-  @apply label inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-orange/50 px-3 py-1 text-orange;
+  @apply label inline-flex items-center gap-2 rounded-full border px-3 py-1;
   font-size: 0.6875rem;
+}
+@utility hairline-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+@utility hatch { background-image: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 7px); }
+
+/* Glass: navy-tinted so text stays AA over any part of the glow (worst case, a white backdrop:
+   68% #00214D over white is about #52688A, 5.7:1 against white text). */
+@utility glass {
+  background-color: rgb(0 33 77 / var(--glass-a, 0.68));
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 24px 50px -32px rgb(0 8 24 / 0.45);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background-color: rgb(0 33 77 / 0.85);
+  }
+}
+/* Lighter glass for the step cards */
+@utility glass-light {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.03)), rgb(10 47 102 / 0.5);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: rgb(10 47 102 / 0.88);
+  }
+}
+/* The arc horizon: a very large circle whose rim is white-hot, fading to orange, then navy.
+   At least 2400 px wide so its far edge never re-enters a tall mobile hero. */
+@utility horizon {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: max(240vw, 2400px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+}
+@utility horizon-body {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #000f26 0%, #001838 90%, #0a2f66 100%);
+  box-shadow:
+    inset 0 2px 1px rgb(255 255 255 / 0.95),
+    inset 0 10px 24px rgb(255 214 184 / 0.5),
+    inset 0 50px 110px rgb(249 99 3 / 0.35),
+    0 -3px 16px rgb(255 240 228 / 0.75),
+    0 -16px 60px rgb(249 99 3 / 0.6),
+    0 -70px 220px rgb(249 99 3 / 0.25);
+}
+
+/* Panel extras: a soft top light and a very fine grain over the glass */
+@utility glass-panel {
+  background-image:
+    radial-gradient(520px circle at var(--mx, 50%) var(--my, -30%), rgb(255 255 255 / calc(0.1 * var(--lo))), transparent 65%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.09) 0%, rgb(255 255 255 / 0) 38%);
+  transition: --lo 300ms;
+  /* grain: tablet and up only (on phones it painted late and became the LCP element) */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0.07;
+    @media (max-width: 767px) { display: none; }
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
 }
 @utility text-link {
   @apply inline-flex items-center gap-2 font-medium underline decoration-white/30 underline-offset-[6px] transition-colors hover:decoration-white;
   min-height: 3rem;
 }
-/* A card or square on the dark page: hairline edge, a faint top light */
-@utility tile {
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.01)), var(--color-tile);
-  border: 1px solid var(--color-edge);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+
+/* Cursor light on the glass (desktop only; set by GlassLight). --lo fades the light in and out. */
+@property --lo { syntax: "<number>"; inherits: false; initial-value: 0; }
+@utility light-fx {
+  background-image: radial-gradient(360px circle at var(--mx, 50%) var(--my, -30%), rgb(255 255 255 / calc(0.12 * var(--lo))), transparent 65%);
+  transition: --lo 300ms, background-color 300ms;
 }
-/* Engineering grid that fades out toward the edges */
-@utility grid-field {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%);
+
+/* The stage scrubber: a thin native range */
+@utility scrubber {
+  appearance: none;
+  height: 1.5rem;
+  background: transparent;
+  cursor: pointer;
+  &::-webkit-slider-runnable-track { height: 2px; background: rgb(255 255 255 / 0.22); border-radius: 2px; }
+  &::-moz-range-track { height: 2px; background: rgb(255 255 255 / 0.22); border-radius: 2px; }
+  &::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -6px; border-radius: 50%; background: var(--color-orange); border: 2px solid #fff; }
+  &::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--color-orange); border: 2px solid #fff; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@utility heading {
+  font-weight: 500;
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
 }
 
 /* Scroll reveals (Reveal.tsx adds .reveal-wait only to elements below the fold) */
@@ -75,33 +168,32 @@
 .reveal-wait[data-reveal="mask"] { clip-path: inset(0 0 100% 0); transform: translateY(0.4em); }
 .reveal-wait[data-reveal="up"] { opacity: 0; transform: translateY(14px); }
 
-/* Line-and-node icons draw themselves when their card is hovered, focused or linked to */
+/* Line-and-node icons draw themselves when their card is hovered or focused */
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .icon-draw > * { stroke-dasharray: 1; stroke-dashoffset: 0; }
 :is(.group:hover, .group:focus-visible, .group:target) .icon-draw > * { animation: draw 750ms cubic-bezier(0.6, 0, 0.2, 1) both; }
 :is(.group:hover, .group:focus-visible, .group:target) .icon-draw > :nth-child(2) { animation-delay: 90ms; }
 :is(.group:hover, .group:focus-visible, .group:target) .icon-draw > :nth-child(n + 3) { animation-delay: 180ms; }
 
-/* Pinned, scroll-scrubbed workflows: only where there is room and motion is welcome */
-@media (prefers-reduced-motion: no-preference) and (min-width: 768px) and (min-height: 640px) {
-  .pin-track { height: 260vh; }
-  .pin-track.pin-long { height: 380vh; }
+/* How we work: pinned and scrubbed only where there is room and motion is welcome */
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) and (min-height: 600px) {
+  .pin-track { height: 230vh; }
+  .pin-track.pin-long { height: 360vh; }
   .pin-stage { position: sticky; top: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
 }
 
-/* Form fields on dark: a hairline that a white underline draws across on focus (the focus indicator) */
+/* Form fields: a hairline that a navy underline draws across on focus (the focus indicator) */
 .field { position: relative; }
 .field::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #fff;
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--color-navy);
   transform: scaleX(0); transform-origin: left; transition: transform 300ms cubic-bezier(0.2, 0.7, 0, 1);
 }
 .field:focus-within::after { transform: scaleX(1); }
-.field:has([aria-invalid="true"])::after { background: #ff8a7a; transform: scaleX(1); }
+.field:has([aria-invalid="true"])::after { background: #b42318; transform: scaleX(1); }
 .field-input {
-  width: 100%; min-height: 3rem; border: 0; border-bottom: 1px solid #5d6f91; /* 3.6:1 on the form tile */ background: transparent;
-  padding: 0.6rem 0; color: #fff; font: inherit; border-radius: 0;
+  width: 100%; min-height: 3rem; border: 0; border-bottom: 1px solid #7b8496; /* 3.76:1 on white */ background: transparent;
+  padding: 0.6rem 0; color: var(--color-navy); font: inherit; border-radius: 0;
 }
-.field-input option { background: var(--color-tile); color: #fff; }
 textarea.field-input { resize: vertical; line-height: 1.6; }
 select.field-input { cursor: pointer; }
 .field-input:focus-visible { outline: none; } /* the drawn underline above shows focus */
@@ -110,16 +202,13 @@ select.field-input { cursor: pointer; }
 .check-draw > * { stroke-dasharray: 1; animation: draw 700ms cubic-bezier(0.6, 0, 0.2, 1) both; }
 .check-draw > :nth-child(2) { animation-delay: 350ms; }
 
-/* Legal text: comfortable long-form reading on dark */
-.legal { line-height: 1.75; color: var(--color-fog); }
-.legal h2 { margin-top: 2.5rem; font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; color: #fff; }
+/* Legal text: comfortable long-form reading */
+.legal { line-height: 1.75; color: var(--color-navy); }
+.legal h2 { margin-top: 2.5rem; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; }
 .legal p, .legal ul { margin-top: 0.9rem; }
 .legal ul { list-style: disc; padding-left: 1.25rem; }
 .legal li + li { margin-top: 0.4rem; }
-.legal a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.legal a { text-decoration: underline; text-underline-offset: 4px; }
 
 /* 404: the line runs flat, pulses once, then rests */
 .flatline path { stroke-dasharray: 1; animation: draw 1.8s cubic-bezier(0.45, 0, 0.2, 1) 200ms both; filter: drop-shadow(0 0 6px rgb(249 99 3 / 0.6)); }
-
-/* Workflow squares: the signal light on the active square */
-.flow-on { border-color: rgb(249 99 3 / 0.85) !important; box-shadow: 0 0 0 1px rgb(249 99 3 / 0.5), 0 0 44px -6px rgb(249 99 3 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.08) !important; }

@@ -34,8 +34,3 @@ export const PRINCIPLES = [
   { id: "privacy-by-design", icon: "eye", title: "Privacy by design", text: "Only the information a task needs; fictional data for development, testing and demonstrations." },
   { id: "responsible-ai", icon: "check", title: "Responsible AI", text: "AI behaviour is tested before release, monitored in use, and each product’s limits are stated clearly." },
 ] as const;
-
-// PRD rule 8: the healthcare safety line, shown exactly.
-export const SAFETY_LINE =
-  "AZNEX Healthcare AI supports clinic staff with reception and communication tasks. It does not diagnose, give medical advice or replace clinical judgement.";
-export const HANDOVER_LINE = "At any point, the patient can reach a member of staff.";

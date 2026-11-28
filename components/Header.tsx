@@ -24,8 +24,9 @@ export default function Header() {
   return (
     <header className="fixed inset-x-0 top-3 z-50 px-3 md:top-4 md:px-6">
       <div
-        className={`relative mx-auto flex h-14 max-w-[1200px] items-center justify-between rounded-full border pl-2 pr-2 backdrop-blur-md transition-colors duration-300 md:h-16 md:pl-3 ${
-          scrolled ? "border-edge bg-ink/85" : "border-transparent bg-transparent"
+        data-glass-light
+        className={`glass light-fx relative mx-auto flex h-14 max-w-[1200px] items-center justify-between rounded-full pl-2 pr-2 md:h-16 md:pl-3 ${
+          scrolled ? "[--glass-a:0.94]" : "[--glass-a:0.88]"
         }`}
       >
         {/* Full-colour logo on a white chip until Hari signs off the reversed version */}
@@ -62,7 +63,7 @@ export default function Header() {
         </div>
       </div>
       {open ? (
-        <nav id="mobile-menu" className="mx-auto mt-2 max-w-[1200px] rounded-3xl border border-edge bg-ink/95 p-3 backdrop-blur-md lg:hidden" aria-label="Mobile">
+        <nav id="mobile-menu" className="glass mx-auto mt-2 max-w-[1200px] rounded-3xl p-3 lg:hidden" aria-label="Mobile">
           {NAV.map((item) => (
             <Link key={item.href} href={item.href} className="block rounded-2xl px-4 py-3 text-white hover:bg-white/10" onClick={() => setOpen(false)}>
               {item.label}
