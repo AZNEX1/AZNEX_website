@@ -2,9 +2,9 @@
 // Live voice strands along the horizon's rim (canvas 2D: measured cheaper than updating SVG paths).
 // Idle drift at 30 fps, amplitude rises near the cursor and briefly with scroll speed.
 // The server-rendered SVG strands stay as the first paint and as the reduced-motion / low-power picture.
-import { createTimer } from "animejs";
+import type { Timer } from "animejs";
 import { useEffect, useRef } from "react";
-import { afterLoadIdle, finePointer, lowPower, reducedMotion } from "@/lib/motion";
+import { afterLoadIdle, finePointer, loadAnime, lowPower, reducedMotion } from "@/lib/motion";
 
 const BAND = 360; // canvas height; the rim's peak sits LIFT px from its top
 const LIFT = 180;
@@ -91,9 +91,13 @@ export default function HeroStrands() {
       boost *= 0.9;
     };
 
-    let timer: ReturnType<typeof createTimer> | null = null;
+    let timer: Timer | null = null;
     let io: IntersectionObserver | null = null;
-    const start = () => {
+    let gone = false;
+    // anime.js is fetched only now, after load and idle, so it never delays the first paint
+    const start = async () => {
+      const { createTimer } = await loadAnime();
+      if (gone) return;
       timer = createTimer({ frameRate: 30, onUpdate: (self) => draw(self.currentTime / 1000) });
       draw(0);
       cv.style.opacity = "1";
@@ -101,9 +105,10 @@ export default function HeroStrands() {
       io = new IntersectionObserver((entries) => (entries[entries.length - 1].isIntersecting ? timer?.resume() : timer?.pause()));
       io.observe(section);
     };
-    const cancel = afterLoadIdle(start);
+    const cancel = afterLoadIdle(() => void start());
 
     return () => {
+      gone = true;
       cancel();
       timer?.revert();
       io?.disconnect();

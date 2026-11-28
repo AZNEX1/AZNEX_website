@@ -3,9 +3,9 @@
 // Illustrative only: fictional caller, doctors and number. No audio, no microphone.
 // One <ol> of steps serves both layouts (desktop: placed on an SVG thread; mobile: a vertical thread)
 // and is the text equivalent; the SVG is decorative. Every step, chip and the handover are real buttons.
-import { animate, createTimer, stagger, svg, type Timer } from "animejs";
+import type { Timer } from "animejs";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { afterLoadIdle, reducedMotion } from "@/lib/motion";
+import { afterLoadIdle, loadAnime, reducedMotion, type Anime } from "@/lib/motion";
 
 const W = 1200;
 const H = 520;
@@ -67,7 +67,7 @@ function headX(t: number) {
 }
 
 // Type by graphemes so an Arabic, Devanagari or Malayalam cluster is never split.
-function typeInto(el: HTMLElement | null, text: string, ms: number) {
+function typeInto(animate: Anime["animate"], el: HTMLElement | null, text: string, ms: number) {
   if (!el) return;
   const parts = [...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(text)].map((g) => g.segment);
   const state = { n: 0 };
@@ -106,6 +106,13 @@ export default function VoiceStage({ mode = "loop" }: { mode?: "loop" | "scroll"
   const [lang, setLang] = useState<Lang>("en");
   const [typeKey, setTypeKey] = useState(0);
   const [forkAt, setForkAt] = useState<number | null>(null);
+  const [anime, setAnime] = useState<Anime | null>(null); // loaded after load and idle; until then the static frame
+
+  // anime.js arrives after the page has loaded and gone idle, so it never delays the first paint.
+  useEffect(() => {
+    if (reducedMotion()) return;
+    return afterLoadIdle(() => void loadAnime().then(setAnime));
+  }, []);
 
   const paint = useCallback((t: number) => {
     clip.current?.setAttribute("width", String(headX(t) + 2));
@@ -125,12 +132,12 @@ export default function VoiceStage({ mode = "loop" }: { mode?: "loop" | "scroll"
     setPlaying(false);
   }, []);
 
-  // Start after the headline has painted, only when motion is allowed; pause off-screen.
+  // Start once anime.js is loaded (after load and idle), only when motion is allowed; pause off-screen.
   useEffect(() => {
-    if (mode !== "loop" || reducedMotion()) return;
+    if (mode !== "loop" || reducedMotion() || !anime) return;
     let io: IntersectionObserver | undefined;
     const start = () => {
-      const tm = createTimer({ duration: LOOP_MS, loop: true, autoplay: false, onUpdate: (self) => paint(self.iterationCurrentTime) });
+      const tm = anime.createTimer({ duration: LOOP_MS, loop: true, autoplay: false, onUpdate: (self) => paint(self.iterationCurrentTime) });
       timer.current = tm;
       stepRef.current = -1;
       paint(0);
@@ -145,14 +152,13 @@ export default function VoiceStage({ mode = "loop" }: { mode?: "loop" | "scroll"
       });
       io.observe(root.current!);
     };
-    const cancel = afterLoadIdle(start);
+    start();
     return () => {
-      cancel();
       io?.disconnect();
       timer.current?.revert();
       timer.current = null;
     };
-  }, [mode, paint]);
+  }, [mode, paint, anime]);
 
   // Scroll mode: the position inside the pinned track picks the moment in the call.
   useEffect(() => {
@@ -199,35 +205,35 @@ export default function VoiceStage({ mode = "loop" }: { mode?: "loop" | "scroll"
 
   // Entering a step: small, fast effects on that step only.
   useEffect(() => {
-    if (!live || reducedMotion()) {
+    if (!live || !anime || reducedMotion()) {
       if (digits.current) digits.current.textContent = DIGITS;
       return;
     }
     const anims: { revert: () => void }[] = [];
     if (step === 0 && bars.current) {
-      anims.push(animate(bars.current.children, { scaleY: [0.3, 1], duration: 260, alternate: true, loop: true, delay: stagger(40), ease: "inOutSine" }));
+      anims.push(anime.animate(bars.current.children, { scaleY: [0.3, 1], duration: 260, alternate: true, loop: true, delay: anime.stagger(40), ease: "inOutSine" }));
     }
     if (step === 4) {
-      const a = typeInto(digits.current, DIGITS, 1100);
+      const a = typeInto(anime.animate, digits.current, DIGITS, 1100);
       if (a) anims.push(a);
     }
     return () => anims.forEach((a) => a.revert());
-  }, [step, live]);
+  }, [step, live, anime]);
 
   // The caller's line, typed in whenever it becomes current or its language changes.
   useEffect(() => {
     const el = caption.current;
     if (!el) return;
     const text = CALLER_LINES[lang].text;
-    if (step !== 1 || !live || reducedMotion()) {
+    if (step !== 1 || !live || !anime || reducedMotion()) {
       el.textContent = text;
       return;
     }
-    const a = typeInto(el, text, 1000);
+    const a = typeInto(anime.animate, el, text, 1000);
     return () => {
       a?.revert();
     };
-  }, [step, lang, typeKey, live]);
+  }, [step, lang, typeKey, live, anime]);
 
   function togglePlay() {
     const tm = timer.current;
@@ -274,12 +280,12 @@ export default function VoiceStage({ mode = "loop" }: { mode?: "loop" | "scroll"
       setForkAt(null);
       if (resume && wanted.current) tm?.resume();
     };
-    if (reducedMotion()) {
-      window.setTimeout(done, 2400);
+    if (reducedMotion() || !anime) {
+      window.setTimeout(done, 2400); // also before anime.js has loaded: the fork shows, then clears
       return;
     }
-    const [d] = svg.createDrawable(path);
-    animate(d, { draw: ["0 0", "0 1", "0 1", "1 1"], duration: 2200, ease: "inOutSine", onComplete: done });
+    const [d] = anime.svg.createDrawable(path);
+    anime.animate(d, { draw: ["0 0", "0 1", "0 1", "1 1"], duration: 2200, ease: "inOutSine", onComplete: done });
   }
 
   const line = CALLER_LINES[lang];

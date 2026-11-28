@@ -38,7 +38,7 @@ export default function Home() {
       <HomeHero />
 
       {/* 2. What we build */}
-      <section className="border-t border-white/10 bg-navy-deep text-white" aria-labelledby="build-heading">
+      <section className="cv-auto border-t border-white/10 bg-navy-deep text-white" aria-labelledby="build-heading">
         <div className="mx-auto max-w-[1280px] px-6 py-24 md:px-12 md:py-32">
           <Label n="01" dark>
             What we build
@@ -61,7 +61,7 @@ export default function Home() {
       </section>
 
       {/* 3. AI solution areas */}
-      <section className="border-t border-line bg-mist" aria-labelledby="areas-heading">
+      <section className="cv-auto border-t border-line bg-mist" aria-labelledby="areas-heading">
         <div className="mx-auto max-w-[1280px] px-6 py-24 md:px-12 md:py-32">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
@@ -102,7 +102,7 @@ export default function Home() {
       </section>
 
       {/* 4. First product (navy) */}
-      <section className="relative isolate overflow-hidden bg-navy text-white" aria-labelledby="product-heading">
+      <section className="cv-auto relative isolate overflow-hidden bg-navy text-white" aria-labelledby="product-heading">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_80%_40%,rgba(249,99,3,0.18),transparent_70%),radial-gradient(90%_80%_at_0%_100%,#0A2F66,transparent_70%)]" aria-hidden="true" />
         <div className="mx-auto grid max-w-[1280px] items-center gap-16 px-6 py-24 md:px-12 md:py-32 lg:grid-cols-[1.1fr_1fr]">
           <div data-feature>
@@ -147,7 +147,7 @@ export default function Home() {
       <HowWeWork />
 
       {/* 6. Technology and security */}
-      <section className="bg-navy-deep text-white" aria-labelledby="security-heading">
+      <section className="cv-auto bg-navy-deep text-white" aria-labelledby="security-heading">
         <div className="mx-auto max-w-[1280px] px-6 py-24 md:px-12 md:py-32">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
@@ -180,7 +180,7 @@ export default function Home() {
       </section>
 
       {/* 7. Vision */}
-      <section className="relative isolate overflow-hidden border-t border-white/10 bg-navy text-white" aria-labelledby="vision-heading">
+      <section className="cv-auto relative isolate overflow-hidden border-t border-white/10 bg-navy text-white" aria-labelledby="vision-heading">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_100%_100%,rgba(249,99,3,0.22),transparent_70%),radial-gradient(70%_70%_at_0%_0%,#0A2F66,transparent_70%)]" aria-hidden="true" />
         <div className="mx-auto max-w-[1280px] px-6 py-24 md:px-12 md:py-36">
           <Label n="06" dark>
@@ -197,7 +197,7 @@ export default function Home() {
       </section>
 
       {/* 8. Contact: the short form, saved as a general enquiry */}
-      <section className="border-t border-line bg-mist" aria-labelledby="contact-heading">
+      <section className="cv-auto border-t border-line bg-mist" aria-labelledby="contact-heading">
         <div className="mx-auto grid max-w-[1280px] gap-12 px-6 py-24 md:px-12 md:py-32 lg:grid-cols-[1fr_1.3fr]">
           <div>
             <Label n="07">Contact</Label>

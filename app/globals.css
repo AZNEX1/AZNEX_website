@@ -37,6 +37,13 @@
   font-family: "Archivo", "Archivo Display Fallback", sans-serif; /* next/font registers the family as "Archivo" */
   font-stretch: 118%; font-weight: 600; letter-spacing: -0.035em; line-height: 0.95;
 }
+/* Below-the-fold sections: the first frame styles, lays out and paints only what is on screen (mobile LCP).
+   Each renders as it nears the viewport; "auto" keeps its real height once it has rendered. */
+@utility cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1400px; /* phone sections run 1100-1900 px */
+  @media (min-width: 768px) { contain-intrinsic-size: auto 900px; }
+}
 @utility label { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; }
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-full px-6 font-medium;

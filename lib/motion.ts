@@ -29,3 +29,7 @@ export function afterLoadIdle(cb: () => void) {
     else window.clearTimeout(handle);
   };
 }
+
+// anime.js on demand: the hero's first paint does not wait for its download or evaluation (mobile LCP).
+export type Anime = typeof import("animejs");
+export const loadAnime = (): Promise<Anime> => import("animejs");
