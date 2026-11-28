@@ -134,6 +134,15 @@ for (const dir of ["app", "components", "content", "lib"]) {
   for (const f of walk(dir).filter((f) => /\.(tsx?|mdx?)$/.test(f))) scan(f, readFileSync(f, "utf8"));
 }
 
+// 3. The Arabic caller line: exact text in logical order (first letter U+0623), shown right to left.
+// A terminal may display it reversed; the stored string must not be.
+const AR_LINE = "أريد أن أرى طبيبًا بسبب طفح جلدي.";
+const stage = readFileSync("components/VoiceStage.tsx", "utf8");
+const ar = stage.match(/\bar: \{[^}]*\btext: "([^"]*)", dir: "([a-z]+)"/);
+if (!ar || ar[1] !== AR_LINE) fail("components/VoiceStage.tsx", "the Arabic caller line is not the expected text in logical order");
+else if (ar[2] !== "rtl") fail("components/VoiceStage.tsx", "the Arabic caller line is not marked dir rtl");
+if (!/lang=\{lang\}/.test(stage) || !/dir=\{line\.dir\}/.test(stage)) fail("components/VoiceStage.tsx", "the caller line is missing its lang or dir attribute");
+
 for (const p of pending) console.log(`pending  ${p}`);
 if (fails.length) {
   for (const f of fails) console.log(`FAIL     ${f}`);
