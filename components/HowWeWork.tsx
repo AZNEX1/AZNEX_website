@@ -13,7 +13,7 @@ const STEPS = [
   { icon: "improve", title: "Improve", text: "We review how it performs and refine it with your team." },
 ];
 
-const isPinned = (el: HTMLElement) => getComputedStyle(el).position === "sticky";
+const isPinned = (el: HTMLElement | null) => !!el && getComputedStyle(el).position === "sticky";
 
 export default function HowWeWork() {
   const track = useRef<HTMLElement>(null);
@@ -21,17 +21,23 @@ export default function HowWeWork() {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    const el = track.current!;
+    const el = track.current;
+    if (!el) return;
     let raf = 0;
+    let disposed = false;
     const update = () => {
       raf = 0;
-      if (!isPinned(stage.current!)) return el.style.setProperty("--p", "1");
+      // a late scroll/observer callback can land after unmount (refs are null by then)
+      if (disposed || !el.isConnected) return;
+      if (!isPinned(stage.current)) return el.style.setProperty("--p", "1");
       const r = el.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
       el.style.setProperty("--p", p.toFixed(4));
       setActive(Math.min(STEPS.length - 1, Math.floor(p * STEPS.length)));
     };
-    const onScroll = () => (raf ||= requestAnimationFrame(update));
+    const onScroll = () => {
+      if (!disposed) raf ||= requestAnimationFrame(update);
+    };
     // listen only while on screen; the last entry is the current state
     const io = new IntersectionObserver((entries) => {
       if (entries[entries.length - 1].isIntersecting) {
@@ -42,6 +48,7 @@ export default function HowWeWork() {
     io.observe(el);
     update();
     return () => {
+      disposed = true;
       io.disconnect();
       removeEventListener("scroll", onScroll);
       cancelAnimationFrame(raf);
@@ -49,8 +56,8 @@ export default function HowWeWork() {
   }, []);
 
   function go(i: number) {
-    const el = track.current!;
-    if (!isPinned(stage.current!)) return setActive(i);
+    const el = track.current;
+    if (!el || !isPinned(stage.current)) return setActive(i);
     const top = el.getBoundingClientRect().top + scrollY;
     scrollTo({ top: top + ((i + 0.5) / STEPS.length) * (el.offsetHeight - innerHeight), behavior: "smooth" });
   }
