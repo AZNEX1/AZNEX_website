@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: "AZNEX | Enterprise AI Agents & Workflow Automation | UAE",
   description: "AZNEX builds AI agents and intelligent automation for repetitive operational work, with security and human oversight designed in.",
+  other: { "facebook-domain-verification": "qsvh2uddxzyva3e1skobewbvcredtu" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
